@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bài Tập Trắc Nghiệm Tiếng Anh</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 20px auto;
+            padding: 0 15px;
+            background-color: #f9f9f9;
+        }
+        
+        /* Khung bài đọc quảng cáo */
+        .advertisement-box {
+            border: 2px solid #333;
+            padding: 20px;
+            text-align: justify;
+            background-color: #fff;
+            margin-bottom: 30px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        
+        .adv-title {
+            text-align: center;
+            font-weight: bold;
+            font-size: 1.2em;
+            letter-spacing: 1px;
+            margin-bottom: 5px;
+        }
+        
+        .adv-subtitle {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 15px;
+        }
+
+        /* Khung câu hỏi */
+        .question-card {
+            background-color: #fff;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+        }
+
+        .question-title {
+            font-weight: bold;
+            font-size: 1.05em;
+            margin-bottom: 12px;
+            color: #000;
+        }
+
+        /* Nhóm đáp án lựa chọn */
+        .options-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-bottom: 10px;
+        }
+
+        .option-label {
+            display: flex;
+            align-items: center;
+            cursor: pointer;
+            padding: 6px 12px;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            transition: background-color 0.2s;
+            min-width: 120px;
+        }
+
+        .option-label:hover {
+            background-color: #f0f8ff;
+        }
+
+        .option-label input {
+            margin-right: 8px;
+        }
+
+        /* Nút chức năng */
+        .action-area {
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .btn {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            font-size: 1.1em;
+            font-weight: bold;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .btn:hover {
+            background-color: #0056b3;
+        }
+
+        /* Bảng kết quả tổng quát */
+        #result-summary {
+            display: none;
+            text-align: center;
+            font-size: 1.3em;
+            font-weight: bold;
+            margin: 20px 0;
+            padding: 15px;
+            background-color: #e2f0d9;
+            border: 1px solid #b4c6e7;
+            border-radius: 5px;
+            color: #385723;
+        }
+
+        /* Khung giải thích ẩn/hiện sau khi chấm điểm */
+        .explanation-box {
+            display: none; /* Ẩn mặc định */
+            background-color: #ffffe0;
+            padding: 12px 15px;
+            border-left: 4px solid #ffcc00;
+            margin-top: 15px;
+            border-radius: 0 4px 4px 0;
+        }
+        
+        .explanation-box p {
+            margin: 4px 0;
+        }
+
+        /* Phản hồi đúng/sai trên từng câu */
+        .feedback {
+            font-weight: bold;
+            margin-top: 5px;
+        }
+        .correct-text { color: #28a745; }
+        .wrong-text { color: #dc3545; }
+        
+        /* Highlight đáp án đúng giống trong ảnh gốc */
+        .correct-answer-highlight {
+            background-color: #00ffff !important;
+            font-weight: bold;
+            border-color: #00cccc;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Đoạn văn quảng cáo điền từ -->
+    <div class="advertisement-box">
+        <div class="adv-title">ADVERTISEMENT</div>
+        <div class="adv-subtitle">Make your next event unforgettable.</div>
+        <p style="margin: 0;">
+            Looking for a caterer for your special event? Search no more! David's Catering can help with any 
+            type of social function, from small, personal parties to huge, formal events. David's serves high-quality, 
+            delectable food for <strong>(10)____________</strong> every occasion. Our full-service catering includes beverages 
+            as well as table, linen, dish, and silverware rentals. Our crew will do all possible to ensure the 
+            <strong>(11)____________</strong> of your special event, including delivering everything you need, setting it up, and 
+            then removing it. To acquire a cost estimate, fill <strong>(12)____________</strong> the Catering Request Form on our 
+            website, www.Davidscatering.com. Menu tastings are available upon request.
+        </p>
+    </div>
+
+    <form id="quiz-form">
+        <!-- Câu hỏi 10 -->
+        <div class="question-card" id="q10-card">
+            <div class="question-title">Question 10:</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q10-A"><input type="radio" name="q10" value="A"> A. Ø</label>
+                <label class="option-label" id="lbl-q10-B"><input type="radio" name="q10" value="B"> B. an</label>
+                <label class="option-label" id="lbl-q10-C"><input type="radio" name="q10" value="C"> C. a</label>
+                <label class="option-label" id="lbl-q10-D"><input type="radio" name="q10" value="D"> D. the</label>
+            </div>
+            <div class="feedback" id="feedback-q10"></div>
+            <div class="explanation-box" id="explain-q10">
+                <p><strong>Đáp án đúng: A</strong></p>
+                <p>👉 Không có mạo từ theo sau.</p>
+            </div>
+        </div>
+
+        <!-- Câu hỏi 11 -->
+        <div class="question-card" id="q11-card">
+            <div class="question-title">Question 11:</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q11-A"><input type="radio" name="q11" value="A"> A. successfully</label>
+                <label class="option-label" id="lbl-q11-B"><input type="radio" name="q11" value="B"> B. success</label>
+                <label class="option-label" id="lbl-q11-C"><input type="radio" name="q11" value="C"> C. succeed</label>
+                <label class="option-label" id="lbl-q11-D"><input type="radio" name="q11" value="D"> D. successful</label>
+            </div>
+            <div class="feedback" id="feedback-q11"></div>
+            <div class="explanation-box" id="explain-q11">
+                <p><strong>Đáp án đúng: B</strong></p>
+                <p>👉 Công thức: the + N (danh từ).</p>
+            </div>
+        </div>
+
+        <!-- Câu hỏi 12 -->
+        <div class="question-card" id="q12-card">
+            <div class="question-title">Question 12:</div>
+            <div class="options-group">
+                <label class="option-label" id="lbl-q12-A"><input type="radio" name="q12" value="A"> A. to</label>
+                <label class="option-label" id="lbl-q12-B"><input type="radio" name="q12" value="B"> B. on</label>
+                <label class="option-label" id="lbl-q12-C"><input type="radio" name="q12" value="C"> C. for</label>
+                <label class="option-label" id="lbl-q12-D"><input type="radio" name="q12" value="D"> D. out</label>
+            </div>
+            <div class="feedback" id="feedback-q12"></div>
+            <div class="explanation-box" id="explain-q12">
+                <p><strong>Đáp án đúng: D</strong></p>
+                <p>👉 Cụm từ: fill out (điền vào đơn).</p>
+            </div>
+        </div>
+
+        <!-- Vùng hiển thị điểm số tổng quát -->
+        <div id="result-summary"></div>
+
+        <!-- Nút Nộp Bài -->
+        <div class="action-area">
+            <button type="button" class="btn" onclick="checkAnswers()">Chấm điểm</button>
+        </div>
+    </form>
+
+    <script>
+        function checkAnswers() {
+            // Đáp án chính xác định sẵn
+            const correctAnswers = {
+                q10: 'A',
+                q11: 'B',
+                q12: 'D'
+            };
+
+            let score = 0;
+            const totalQuestions = Object.keys(correctAnswers).length;
+
+            // Xóa các trạng thái cũ nếu chấm điểm lại nhiều lần
+            const allLabels = document.querySelectorAll('.option-label');
+            allLabels.forEach(lbl => lbl.classList.remove('correct-answer-highlight'));
+
+            // Duyệt qua từng câu hỏi để chấm điểm
+            for (let q in correctAnswers) {
+                const checkedOption = document.querySelector(`input[name="${q}"]:checked`);
+                const feedbackDiv = document.getElementById(`feedback-${q}`);
+                const explainDiv = document.getElementById(`explain-${q}`);
+                const correctLetter = correctAnswers[q];
+                
+                // Hiển thị khung giải thích chi tiết
+                explainDiv.style.display = 'block';
+                
+                // Highlight màu cyan cho đáp án đúng chuẩn để đối chiếu
+                const correctLabel = document.getElementById(`lbl-${q}-${correctLetter}`);
+                if (correctLabel) {
+                    correctLabel.classList.add('correct-answer-highlight');
+                }
+
+                if (checkedOption) {
+                    const studentAnswer = checkedOption.value;
+                    if (studentAnswer === correctLetter) {
+                        score++;
+                        feedbackDiv.innerHTML = '<span class="correct-text">✓ Chính xác!</span>';
+                    } else {
+                        feedbackDiv.innerHTML = `<span class="wrong-text">✗ Chưa chính xác (Bạn chọn ${studentAnswer})</span>`;
+                    }
+                } else {
+                    feedbackDiv.innerHTML = '<span class="wrong-text">⚠ Chưa chọn đáp án</span>';
+                }
+            }
+
+            // Hiển thị tổng số điểm
+            const summaryDiv = document.getElementById('result-summary');
+            summaryDiv.style.display = 'block';
+            summaryDiv.innerHTML = `Kết quả của bạn: ${score} / ${totalQuestions} câu đúng!`;
+            
+            // Cuộn màn hình xuống phần kết quả
+            summaryDiv.scrollIntoView({ behavior: 'smooth' });
+        }
+    </script>
+</body>
+</html>
